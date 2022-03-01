@@ -1,117 +1,73 @@
-## basic requirements: 
-ubuntu 18.04, gazebo 9.10+
+## System requirements: 
+The system tested successfully on ubuntu 18.04, gazebo 9.10+. We recommend you use the same configuration.
 ## steps
-First we recommand you follow https://www.yuque.com/xtdrone/manual_cn/basic_config_1.11 strictly!
- to install dependencies. Run one demo before trying below. 
+We recommend you follow [XTDrone Document](https://www.yuque.com/xtdrone/manual_cn/basic_config_1.11) strictly to install dependencies. Run one demo before trying below. 
+### Dependencies
+```
+sudo apt install ninja-build exiftool ninja-build protobuf-compiler libeigen3-dev genromfs xmlstarlet libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+pip2 install pandas jinja2 pyserial cerberus pyulog==0.7.0 numpy toml pyquaternion empy pyyaml 
+pip3 install packaging numpy empy toml pyyaml jinja2 pyargparse
+```
+### Install ROS Melodic
+Please follow the [official website](http://wiki.ros.org/melodic/Installation/Ubuntu).
+Caution: Do not install desktop-full! Install desktop instead.
+### Dependencies
+```
+sudo apt install ninja-build exiftool ninja-build protobuf-compiler libeigen3-dev genromfs xmlstarlet libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+pip2 install pandas jinja2 pyserial cerberus pyulog==0.7.0 numpy toml pyquaternion empy pyyaml 
+pip3 install packaging numpy empy toml pyyaml jinja2 pyargparse
+```
 
+### Gazebo 9
+Gazebo includes Gazebo itself and ROS plugins, which need to be installed separately. You may have to uninstall the previous Gazebo.
+```
+sudo apt-get remove gazebo* 
+sudo apt-get remove libgazebo*
+sudo apt-get remove ros-melodic-gazebo* # replace melodic with kinetic or noetic
+```
+Then install gazebo:
+```
+sudo apt install ros-melodic-gazebo-*  # Melodic
+```
+Validate the installation:
+```
+roscore 
+rosrun gazebo_ros gazebo
+```
+### Install Mavros
+```
+sudo apt install ros-melodic-mavros ros-melodic-mavros-extras       # for ros-melodic
+wget https://raw.githubusercontent.com/mavlink/mavros/master/mavros/scripts/install_geographiclib_datasets.sh
+sudo chmod a+x ./install_geographiclib_datasets.sh
+sudo ./install_geographiclib_datasets.sh #This step needs to be installed for some time. Please wait patiently for Px4 configuration.
+```
+
+### PX4 configuration
 Then you can download our repo:
 ```
 git clone  https://gitee.com/jinxer000/fundamental_sys_xtdrone.git
 ```
-If you are in mainland China, we recommend you to update the submodules to point to gitee:
 
- revise .gitmodules
-```
-[submodule "mavlink/include/mavlink/v2.0"]
-	path = mavlink/include/mavlink/v2.0
-	url = https://gitee.com/robin_shaun/c_library_v2.git
-	branch = master
-[submodule "src/drivers/uavcan/libuavcan"]
-	path = src/drivers/uavcan/libuavcan
-	url = https://gitee.com/robin_shaun/uavcan.git
-	branch = px4
-[submodule "Tools/jMAVSim"]
-	path = Tools/jMAVSim
-	url = https://gitee.com/robin_shaun/jMAVSim.git
-	branch = master
-[submodule "Tools/sitl_gazebo"]
-	path = Tools/sitl_gazebo
-	url = https://gitee.com/jinxer000/sitl_gazebo_hitl.git
-	branch = hitl_dev
-[submodule "src/lib/matrix"]
-	path = src/lib/matrix
-	url = https://gitee.com/robin_shaun/Matrix.git
-	branch = master
-[submodule "src/lib/ecl"]
-	path = src/lib/ecl
-	url = https://gitee.com/robin_shaun/ecl.git
-	branch = master
-[submodule "boards/atlflight/cmake_hexagon"]
-	path = boards/atlflight/cmake_hexagon
-	url = https://gitee.com/robin_shaun/cmake_hexagon.git
-	branch = px4
-[submodule "src/drivers/gps/devices"]
-	path = src/drivers/gps/devices
-	url = https://gitee.com/robin_shaun/GpsDrivers.git
-	branch = master
-[submodule "src/modules/micrortps_bridge/micro-CDR"]
-	path = src/modules/micrortps_bridge/micro-CDR
-	url = https://gitee.com/robin_shaun/micro-CDR.git
-	branch = px4
-[submodule "platforms/nuttx/NuttX/nuttx"]
-	path = platforms/nuttx/NuttX/nuttx
-	url = https://gitee.com/robin_shaun/NuttX.git
-	branch = px4_firmware_nuttx-9.1.0+
-[submodule "platforms/nuttx/NuttX/apps"]
-	path = platforms/nuttx/NuttX/apps
-	url = https://gitee.com/robin_shaun/NuttX-apps.git
-	branch = px4_firmware_nuttx-9.1.0+
-[submodule "platforms/qurt/dspal"]
-	path = platforms/qurt/dspal
-	url = https://gitee.com/robin_shaun/dspal.git
-[submodule "Tools/flightgear_bridge"]
-	path = Tools/flightgear_bridge
-	url = https://gitee.com/robin_shaun/PX4-FlightGear-Bridge.git
-	branch = master 
-[submodule "Tools/jsbsim_bridge"]
-	path = Tools/jsbsim_bridge
-	url = https://gitee.com/robin_shaun/px4-jsbsim-bridge.git
-[submodule "src/examples/gyro_fft/CMSIS_5"]
-	path = src/examples/gyro_fft/CMSIS_5
-	url = https://gitee.com/mirrors/CMSIS_5
-```
-run 
-```
-git submodule update --init
-cd ~/PX4_Firmware/src/drivers/uavcan/libuavcan
-```
-revise .gitmodules
-```
-[submodule "dsdl"]
-	path = dsdl
-	url = https://gitee.com/robin_shaun/dsdl
-	branch = legacy-v0
-[submodule "libuavcan/dsdl_compiler/pyuavcan"]
-	path = libuavcan/dsdl_compiler/pyuavcan
-	url = https://gitee.com/robin_shaun/pyuavcan
-[submodule "libuavcan_drivers/kinetis"]
-	path = libuavcan_drivers/kinetis
-	url = https://gitee.com/robin_shaun/libuavcan_kinetis.git
-```
-```
-git submodule update --init
-cd ~/PX4_Firmware/Tools/jMAVSim
-```
-revise .gitmodules
-```
-[submodule "jMAVlib"]
-	path = jMAVlib
-	url = https://gitee.com/robin_shaun/jMAVlib
-	branch = master
-```
 ```
 git submodule update --init
 cd ~/PX4_Firmware/Tools/sitl_gazebo
 ```
-```
-git submodule update --init
-cd ~/PX4_Firmware/Tools/sitl_gazebo
-```
+
 
 ```
 git submodule update --init --recursive
 ```
-One additional step: 
+
+
+#### compilation     
+Then compile two repos respectively.
+For PX4_firmware, you can do
+```
+git tag -a v1.11.0 -m "init"
+make px4_sitl_default gazebo
+```
+
+### Import customized models
 ```
   cp -r Tools/sitl_gazebo/models/*  ~/.gazebo/models/
   rm -r ~/.gazebo/models/stereo_camera/
@@ -120,17 +76,12 @@ One additional step:
   catkin_make
   ```
 ## Companion PC (PC)  configuration
-- how to get code?
-1. ask Shupeng for permission to bitbucket
-2. Download from google drivers
-
+- Download:
+```
+git clone https://jinxer000@bitbucket.org/microhiggs_uav/cpc_ws.git
+```
+If you don't have permission, please ask Shupeng to give you access.
+- Compile and install
 Make sure cpc_aux_mapping, cpc_motion_planning, cpc_reference_publisher,cpc_ws in imav branch.
-You may set up the environment of CPC by following the readme in cpc_ws.
+You may set up the environment of CPC by following the [README](https://bitbucket.org/microhiggs_uav/cpc_ws/src/imav/README) in cpc_ws.
 
-## compilation     
-Then compile two repos respectively.
-For PX4_firmware, you can do
-```
-git tag -a v1.11.0 -m "init"
-make px4_sitl_default gazebo
-```

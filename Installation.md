@@ -1,6 +1,6 @@
 ## System requirements: 
 The system tested successfully on ubuntu 18.04, gazebo 9.10+. We recommend you use the same configuration.
-## steps
+
 We recommend you follow [XTDrone Document](https://www.yuque.com/xtdrone/manual_cn/basic_config_1.11) strictly to install dependencies. Run one demo before trying below. 
 ### Dependencies
 ```

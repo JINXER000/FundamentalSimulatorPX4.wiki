@@ -75,7 +75,7 @@ make px4_sitl_default gazebo
   cd ~/catkin_ws
   catkin_make
   ```
-## Companion PC (PC)  configuration
+## Companion PC  configuration
 - Download:
 ```
 git clone https://jinxer000@bitbucket.org/microhiggs_uav/cpc_ws.git
